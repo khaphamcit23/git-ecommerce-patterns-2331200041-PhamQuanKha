@@ -6,6 +6,12 @@ class Product {
     describe() {
         console.log(`${this.name} - $${this.price}`);
     }
+    getPrice(){
+        return this.price;
+    }
+    getDescription(){
+        return this.name;
+    }
 }
 
 class Book extends Product {
@@ -16,6 +22,12 @@ class Book extends Product {
     }
     describe() {
         console.log(`Book: "${this.name}" by ${this.author} - $${this.price}`);
+    }
+    getPrice(){
+        return this.price;
+    }
+    getDescription(){
+        return this.name;
     }
 }
 
@@ -28,6 +40,12 @@ class Electronic extends Product {
     describe() {
         console.log(`Electronic: ${this.brand} ${this.name} - $${this.price}`);
     }
+    getPrice(){
+        return this.price;
+    }
+    getDescription(){
+        return this.name;
+    }
 }
 
 class ProductFactory {
@@ -36,6 +54,16 @@ class ProductFactory {
         // Use a switch statement or if/else chain to check the `type`.
         // Based on the `type`, return a new instance of `Book`, `Electronic`, or a default `Product`.
         // Pass the `details` object to the constructor of the chosen class.
+        switch(type){
+            case 'book':
+                return new Book(details);
+                break;
+            case 'electronic':
+                return new Electronic(details);
+                break
+            default:
+                return new Product(details);
+        }
     }
 }
 

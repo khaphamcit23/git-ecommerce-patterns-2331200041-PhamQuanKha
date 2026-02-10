@@ -17,6 +17,22 @@ class CheckoutFacade {
         // 2. If they are, process the payment using `paymentService.processPayment()`.
         // 3. If payment is successful, arrange shipping using `shippingService.arrangeShipping()`.
         // 4. Log the result of each step. If a step fails, log it and stop.
+        const allInStock = this.inventoryService.checkStock(orderDetails.productIds);
+        if(!allInStock){
+            console.log("[Inventory] All the products are not in stock.");
+            return;
+        }
+
+        const isPaymentSuccessful = this.paymentService.processPayment(orderDetails.userId);
+        if(!isPaymentSuccessful){
+            console.log("[Payment] Payment failed.");
+            return;
+        }
+
+        const isShipmentSuccessful = this.shippingService.arrangeShipping(orderDetails.userId, orderDetails.ShippingInfo);
+        if(!isShipmentSuccessful){
+            console.log("[Shipping] Shipping arranged unsuccessfully.")
+        }
     }
 }
 
